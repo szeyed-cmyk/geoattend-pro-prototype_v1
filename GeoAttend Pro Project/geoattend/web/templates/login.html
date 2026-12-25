@@ -1,0 +1,29 @@
+{% extends "_auth.html" %}
+{% block title %}{{ t("Sign in") }}{% endblock %}
+{% block box %}
+<h1>{{ t("Welcome back") }}</h1>
+<div class="sub">{{ t("Use the username and password your admin gave you.") }}</div>
+{% if error %}<div class="alert bad" role="alert">{{ ic("alert", "i-sm") }}<div>{{ t(error) }}</div></div>{% endif %}
+<form method="post" action="/login" autocomplete="on" id="loginForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <input type="hidden" name="next" value="{{ next or '' }}">
+  {% if demo %}<input type="hidden" name="demo_role" id="demoRoleInput" value="{{ demo_role or '' }}">{% endif %}
+  <div class="field"><label for="u">{{ t("Username or employee ID") }}</label><div class="iw">{{ ic("user") }}<input class="input" id="u" name="username" value="{{ username or '' }}" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="100"></div></div>
+  <div class="field"><label for="p">{{ t("Password") }}</label><div class="iw">{{ ic("lock") }}<input class="input" id="p" type="password" name="password"{% if demo_role %} value="{{ demo_mask }}" data-masked{% endif %} autocomplete="current-password" required maxlength="256"><button class="eye" type="button" data-eye="#p" aria-label="{{ t('Show password') }}">{{ ic("eye") }}</button></div>
+    <span class="hint">{{ t("First login? Use the temporary password from your admin - you'll be asked to change it.") }}</span></div>
+  {{ remember_me(t, num(settings.remember_me_days), "rm", remember) }}
+  <button class="btn pri lg block" type="submit" id="signIn">{{ t("Sign in") }}{{ ic("arrow-r") }}</button>
+</form>
+{% if demo %}
+<div class="divider">{{ t("Demo mode · one-click logins") }}</div>
+<form method="get" action="/login" id="demoPick" data-mask="{{ demo_mask }}">
+  <div class="roles">
+    {% for role, icn, label in [("employee", "smartphone", "Employee"), ("manager", "users", "Manager"), ("admin", "shield-check", "Admin")] %}
+    <button type="submit" name="demo" value="{{ role }}" aria-pressed="{{ 'true' if demo_role == role else 'false' }}">{{ ic(icn) }}{{ t(label) }}</button>
+    {% endfor %}
+  </div>
+</form>
+<p class="hint demo-note">{{ t("Demo password is set by the server environment and is never shown.") }}</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if demo %}<script src="{{ static('js/login.js') }}" defer></script>{% endif %}{% endblock %}
