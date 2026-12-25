@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GeoAttend Pro v1.4.1 - Render demo package
 
 Developer: Syed Abue Tayeb Al-Zeyed
@@ -14,3 +15,7 @@ Prefer Docker? New > Web Service, language Docker, Root Directory empty. The Doc
 On the free plan the service sleeps when idle, and the demo data is rebuilt on each start.
 
 All steps, also for a real company with PostgreSQL: DEPLOY-ON-RENDER.md
+=======
+# geoattend-pro-prototype_v1
+geoattend-pro-prototype_v1
+>>>>>>> a216a7ead85105a23d0e3513d7f407287c569a93
